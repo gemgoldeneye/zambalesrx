@@ -1,0 +1,70 @@
+/* ─────────── Print stylesheet ───────────
+ * Only the Resibo card prints. Everything else (top bar, role strip, footer,
+ * side panel, dev tweaks panel) is hidden.
+ */
+
+@media print {
+  /* Reset background so the receipt prints on white */
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* Hide everything that isn't the receipt body */
+  .bar,
+  .foot,
+  .role-strip,
+  .skip-link,
+  .rx-side-panel,
+  nav,
+  /* dev tweaks panel button + sheet */
+  [aria-controls='tweaks-panel'],
+  [aria-label='Developer tweaks panel'] {
+    display: none !important;
+  }
+
+  /* Reset the main wrapper so the receipt sits at the top of the page */
+  .main {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Strip animations + shadows that would print as gray blotches */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+
+  /* The receipt itself */
+  .rx-layout {
+    display: block !important;
+    grid-template-columns: none !important;
+    gap: 0 !important;
+  }
+
+  /* Strong contrast on the receipt's perforated dashed borders */
+  article[aria-label='Prescription resibo'] {
+    border: 1px solid #000 !important;
+    page-break-inside: avoid;
+  }
+
+  /* Preserve the receipt's color accents but boost contrast */
+  .serif {
+    color: #000 !important;
+  }
+
+  /* Force tabular numerals to stay tabular */
+  .tabular {
+    font-variant-numeric: tabular-nums !important;
+  }
+
+  /* Avoid awkward breaks inside a single medication line */
+  article[aria-label='Prescription resibo'] > div > div > div {
+    page-break-inside: avoid;
+  }
+}

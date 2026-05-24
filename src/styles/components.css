@@ -1,0 +1,151 @@
+/* ─────────── Shared component chrome ─────────── */
+/* These are the primitives the prototype uses everywhere.
+ * They'll graduate to React components in Phase 1, but having
+ * the CSS contract here means placeholder routes render correctly today.
+ */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: var(--r-full);
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--teal-50);
+  color: var(--teal-800);
+  border: 1px solid var(--teal-100);
+  letter-spacing: 0.005em;
+}
+/* Variant backgrounds derive from the semantic color via color-mix so they
+ * scale correctly across light + dark + alt-palette themes. */
+.chip.warn {
+  background: color-mix(in srgb, var(--sun-700) 12%, var(--surface));
+  color: var(--sun-700);
+  border-color: color-mix(in srgb, var(--sun-700) 28%, transparent);
+}
+.chip.danger {
+  background: color-mix(in srgb, var(--coral-600) 12%, var(--surface));
+  color: var(--coral-600);
+  border-color: color-mix(in srgb, var(--coral-600) 28%, transparent);
+}
+.chip.muted {
+  background: var(--surface-2);
+  color: var(--ink-500);
+  border-color: var(--line);
+}
+.chip.ok {
+  background: color-mix(in srgb, var(--leaf-700) 12%, var(--surface));
+  color: var(--leaf-700);
+  border-color: color-mix(in srgb, var(--leaf-700) 28%, transparent);
+}
+.chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: var(--r-full);
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.005em;
+  transition:
+    background 0.15s ease,
+    transform 0.05s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-primary {
+  background: var(--teal-700);
+  color: #fff;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--teal-700) 32%, transparent);
+}
+.btn-primary:hover {
+  background: var(--teal-800);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--teal-700) 40%, transparent);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-700);
+  border-color: var(--line);
+  border-radius: var(--r-full);
+}
+.btn-ghost:hover {
+  background: var(--surface-2);
+}
+.btn-soft {
+  background: var(--teal-50);
+  color: var(--teal-800);
+}
+.btn-soft:hover {
+  background: var(--teal-100);
+}
+.btn-sm {
+  height: 34px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+.btn-lg {
+  height: 54px;
+  padding: 0 28px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: var(--pad-card);
+  box-shadow: var(--sh-1);
+}
+.card-flush {
+  padding: 0;
+  overflow: hidden;
+}
+
+.field-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  font-size: 14px;
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.field-input:focus {
+  border-color: var(--teal-600);
+  box-shadow: 0 0 0 4px var(--teal-50);
+}
+.field-input::placeholder {
+  color: var(--ink-400);
+}
+
+/* Generic row-link hover: subtle background shift so clicks feel alive. */
+.row-link {
+  position: relative;
+}
+.row-link:hover {
+  background: var(--surface-2) !important;
+}
+.row-link:active {
+  background: color-mix(in srgb, var(--teal-50) 70%, var(--surface-2)) !important;
+}

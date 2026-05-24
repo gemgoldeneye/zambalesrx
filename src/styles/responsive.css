@@ -1,0 +1,184 @@
+/* ─────────── Breakpoint tokens + responsive utilities ─────────── */
+/* Mobile-first: defaults are mobile; media queries widen at sm / md / lg / xl. */
+
+:root {
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+}
+
+/* ─────────── Stack utilities ─────────── */
+/* `.stack-md` / `.stack-lg` make a grid 1-column below the breakpoint and let
+ * inline grid-template-columns take over above it. Wrap a grid with this. */
+@media (max-width: 767.98px) {
+  .stack-md { grid-template-columns: 1fr !important; }
+  .stack-md > .span-keep { grid-column: auto !important; }
+}
+@media (max-width: 1023.98px) {
+  .stack-lg { grid-template-columns: 1fr !important; }
+}
+
+/* ─────────── Flex direction utilities ─────────── */
+@media (max-width: 767.98px) {
+  .flex-stack-md {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .flex-stack-md > .grow-mobile { flex: 1 1 auto; width: 100%; }
+}
+
+/* ─────────── Specific component overrides ─────────── */
+
+/* PhysicianHome welcome row: greeting + cards reflow */
+@media (max-width: 767.98px) {
+  .home-welcome-row { flex-direction: column !important; align-items: stretch !important; }
+  .home-summary-cards { width: 100%; }
+  .home-summary-cards > .card { flex: 1 1 0; min-width: 0; }
+}
+
+/* PatientDetail header card: avatar + name + actions stack */
+@media (max-width: 767.98px) {
+  .patient-header-card {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+  }
+  .patient-header-actions { flex-direction: row !important; }
+  .patient-header-actions > .btn { flex: 1; }
+  .patient-meta-row {
+    flex-direction: column !important;
+    gap: 6px !important;
+  }
+  .patient-history-row {
+    grid-template-columns: 1fr !important;
+    text-align: left !important;
+  }
+  .patient-history-row > * { text-align: left !important; }
+}
+
+/* PrescribeFlow step indicator: compact "Step n of N" + progress bar below md */
+.prescribe-stepper-full { display: flex; }
+.prescribe-stepper-compact { display: none; }
+@media (max-width: 767.98px) {
+  .prescribe-stepper-full { display: none; }
+  .prescribe-stepper-compact { display: flex; }
+}
+
+/* PrescribeFlow action bar sticky on mobile too — wrap content */
+@media (max-width: 767.98px) {
+  .prescribe-action-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+  .prescribe-action-bar > div:last-child {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .prescribe-action-bar .btn { flex: 1; }
+}
+
+/* DosageStep per-medicine card: 3-col grid → 1-col on mobile */
+@media (max-width: 767.98px) {
+  .dosage-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* RxGenerated: 2-col → stacked; side panel stops being sticky */
+@media (max-width: 1023.98px) {
+  .rx-layout {
+    grid-template-columns: 1fr !important;
+  }
+  .rx-side-panel {
+    position: static !important;
+    top: auto !important;
+  }
+}
+
+/* Facility queue row: 5-col grid → vertical stack with full-width dispense */
+@media (max-width: 767.98px) {
+  .facility-row {
+    grid-template-columns: auto 1fr !important;
+    gap: 10px !important;
+    row-gap: 8px !important;
+  }
+  .facility-row > .row-meds {
+    grid-column: 1 / -1 !important;
+    margin-top: 4px;
+  }
+  .facility-row > .row-status {
+    grid-column: 1 / -1 !important;
+    text-align: left !important;
+  }
+  .facility-row > .row-action {
+    grid-column: 1 / -1 !important;
+  }
+  .facility-row > .row-action,
+  .facility-row > .row-action .btn,
+  .facility-row > .row-action .chip {
+    width: 100%;
+    justify-content: center;
+  }
+  .facility-filter-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+  .facility-filter-row > :last-child { display: none; }
+}
+
+/* BHW: barangay filter becomes a horizontal scroll strip; resident rows reflow */
+@media (max-width: 767.98px) {
+  .bhw-filter-strip {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .bhw-filter-strip::-webkit-scrollbar { display: none; }
+  .bhw-filter-strip > button { flex-shrink: 0; }
+  .bhw-resident-row {
+    grid-template-columns: auto 1fr !important;
+    row-gap: 6px !important;
+  }
+  .bhw-resident-row > .row-meds {
+    grid-column: 1 / -1 !important;
+  }
+  .bhw-resident-row > .row-status {
+    grid-column: 1 / -1 !important;
+    text-align: left !important;
+  }
+}
+
+/* Login hero + card already stack at 920px via .login-grid; widen the stack
+ * boundary to md so the doctor picker has room above 768. */
+@media (max-width: 919.98px) {
+  .login-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+}
+
+/* TopBar mobile: hide the quick-nav text labels, keep brand + sign out */
+@media (max-width: 767.98px) {
+  .bar-context .who-label-detail { display: none; }
+  .bar-context .who-label-stack { display: none; }
+  .bar-context .bar-quick-nav { display: none; }
+}
+
+/* Skip-to-content visible on focus already works; ensure tap target ≥44 */
+@media (hover: none) and (pointer: coarse) {
+  /* Disable hover-only animations on touch devices */
+  .btn:hover,
+  .btn-primary:hover,
+  .btn-ghost:hover,
+  .btn-soft:hover {
+    box-shadow: var(--sh-1);
+  }
+}
+
+/* Sticky action bars need bottom safe-area on iOS */
+.prescribe-action-bar,
+.rx-mobile-action-bar {
+  padding-bottom: max(16px, env(safe-area-inset-bottom)) !important;
+}

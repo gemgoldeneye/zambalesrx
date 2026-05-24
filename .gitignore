@@ -1,0 +1,18 @@
+node_modules
+dist
+dist-ssr
+storybook-static
+.DS_Store
+*.local
+.vscode/*
+!.vscode/extensions.json
+.idea
+.vite
+*.log
+npm-debug.log*
+.env
+.env.local
+.env.*.local
+
+# Claude Code per-developer settings
+.claude/settings.local.json

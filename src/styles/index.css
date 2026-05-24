@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+@import './tokens.css';
+@import './base.css';
+@import './components.css';
+@import './responsive.css';
+@import './print.css';
+
+/* Map design tokens into Tailwind's @theme so utilities pick them up.
+ * Tailwind v4 picks up CSS variables in @theme as theme values.
+ */
+@theme {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+
+  --color-ink-900: var(--ink-900);
+  --color-ink-700: var(--ink-700);
+  --color-ink-500: var(--ink-500);
+  --color-ink-400: var(--ink-400);
+  --color-ink-300: var(--ink-300);
+
+  --color-teal-50: var(--teal-50);
+  --color-teal-100: var(--teal-100);
+  --color-teal-500: var(--teal-500);
+  --color-teal-600: var(--teal-600);
+  --color-teal-700: var(--teal-700);
+  --color-teal-800: var(--teal-800);
+  --color-teal-900: var(--teal-900);
+
+  --color-sun-500: var(--sun-500);
+  --color-sun-700: var(--sun-700);
+  --color-coral-100: var(--coral-100);
+  --color-coral-600: var(--coral-600);
+  --color-leaf-50: var(--leaf-50);
+  --color-leaf-700: var(--leaf-700);
+
+  --font-display: var(--f-display);
+  --font-ui: var(--f-ui);
+  --font-mono: var(--f-mono);
+
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
+  --radius-full: var(--r-full);
+
+  --shadow-sh-1: var(--sh-1);
+  --shadow-sh-2: var(--sh-2);
+  --shadow-sh-3: var(--sh-3);
+}
