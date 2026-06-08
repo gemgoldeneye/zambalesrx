@@ -24,7 +24,7 @@ export const useSession = create<SessionState>()(
       signOut: () => set({ role: 'physician', doctorId: null }),
     }),
     {
-      name: 'pangrx.session',
+      name: 'zambalesrx.session',
       storage: createJSONStorage(() => sessionStorage),
     },
   ),

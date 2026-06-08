@@ -37,10 +37,10 @@ export const WithCTA: Story = {
   args: {
     icon: 'plus',
     headline: 'No active prescriptions',
-    description: 'Start a Konsulta to begin prescribing.',
+    description: 'Start a consultation to begin prescribing.',
     action: (
       <Button variant="primary" icon="plus">
-        Start Konsulta
+        Start Consultation
       </Button>
     ),
   },
@@ -51,6 +51,6 @@ export const Inline: Story = {
     inline: true,
     icon: 'sparkle',
     headline: 'Nothing in this bucket',
-    description: 'Switch the filter or wait for a new resibo to come in.',
+    description: 'Switch the filter or wait for a new receipt to come in.',
   },
 };

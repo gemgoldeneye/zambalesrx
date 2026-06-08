@@ -93,20 +93,20 @@ export const Typography: Story = {
       <div>
         <div className="eyebrow">h1 · Poppins 700, clamp 36→60</div>
         <h1 className="h1" style={{ margin: '8px 0 0' }}>
-          One <em style={{ fontStyle: 'italic', color: 'var(--teal-700)' }}>resibo</em>,
-          every Konsulta.
+          One <em style={{ fontStyle: 'italic', color: 'var(--teal-700)' }}>receipt</em>,
+          every consultation.
         </h1>
       </div>
       <div>
         <div className="eyebrow">h2 · Poppins 700, clamp 26→40</div>
         <h2 className="h2" style={{ margin: '8px 0 0' }}>
-          Magandang araw, Dra. Maricel.
+          Good day, Dr. Maricel.
         </h2>
       </div>
       <div>
         <div className="eyebrow">h3 · Poppins 700, 18</div>
         <h3 className="h3" style={{ margin: '8px 0 0' }}>
-          Today's Konsulta
+          Today's Consultations
         </h3>
       </div>
       <div>

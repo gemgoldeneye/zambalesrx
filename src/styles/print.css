@@ -1,5 +1,5 @@
 /* ─────────── Print stylesheet ───────────
- * Only the Resibo card prints. Everything else (top bar, role strip, footer,
+ * Only the prescription receipt prints. Everything else (sidebar, footer,
  * side panel, dev tweaks panel) is hidden.
  */
 
@@ -12,9 +12,8 @@
   }
 
   /* Hide everything that isn't the receipt body */
-  .bar,
+  .sidebar,
   .foot,
-  .role-strip,
   .skip-link,
   .rx-side-panel,
   nav,
@@ -25,6 +24,9 @@
   }
 
   /* Reset the main wrapper so the receipt sits at the top of the page */
+  .shell-main {
+    margin-left: 0 !important;
+  }
   .main {
     max-width: none !important;
     margin: 0 !important;
@@ -48,7 +50,7 @@
   }
 
   /* Strong contrast on the receipt's perforated dashed borders */
-  article[aria-label='Prescription resibo'] {
+  article[aria-label='Prescription receipt'] {
     border: 1px solid #000 !important;
     page-break-inside: avoid;
   }
@@ -64,7 +66,7 @@
   }
 
   /* Avoid awkward breaks inside a single medication line */
-  article[aria-label='Prescription resibo'] > div > div > div {
+  article[aria-label='Prescription receipt'] > div > div > div {
     page-break-inside: avoid;
   }
 }

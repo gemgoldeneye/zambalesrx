@@ -17,7 +17,7 @@ export default meta;
 type Story = StoryObj<typeof Button>;
 
 export const Primary: Story = {
-  args: { variant: 'primary', children: 'Enter Konsulta', iconRight: 'arrowRight' },
+  args: { variant: 'primary', children: 'Enter Consultation', iconRight: 'arrowRight' },
 };
 
 export const Ghost: Story = {
@@ -25,7 +25,7 @@ export const Ghost: Story = {
 };
 
 export const Soft: Story = {
-  args: { variant: 'soft', children: 'Scan Resibo QR', icon: 'qr' },
+  args: { variant: 'soft', children: 'Scan Receipt QR', icon: 'qr' },
 };
 
 export const AllVariants: Story = {

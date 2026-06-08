@@ -1,4 +1,4 @@
-// Pangasinan Rx — strings dictionary.
+// Zambales Rx — strings dictionary.
 // Every visible string the UI renders lives here. `en` and `tl` are sibling
 // implementations that conform to the same Dict shape.
 

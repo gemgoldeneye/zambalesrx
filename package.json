@@ -1,9 +1,9 @@
 {
-  "name": "pangasinan-rx",
+  "name": "zambales-rx",
   "private": true,
   "version": "0.0.1",
   "type": "module",
-  "description": "Pangasinan Rx — Konsulta Network e-prescribing for DOH Region I",
+  "description": "Zambales Rx — Konsulta Network e-prescribing for DOH Region III",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

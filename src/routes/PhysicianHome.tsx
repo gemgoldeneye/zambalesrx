@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Card, Chip, EmptyState, HeartButton, Icon, Input } from '@/components/ui';
+import { Avatar, Card, Chip, EmptyState, HeartButton, Icon, Input } from '@/components/ui';
 import { PatientRow, RefillCard } from '@/components/lists';
 import { PATIENTS, REFILL_ALERTS, TODAY, findDoc, findMed } from '@/mocks/data';
 import { useSession } from '@/lib/store';
@@ -50,27 +50,22 @@ export default function PhysicianHome() {
   const refillSorted = useMemo(() => [...REFILL_ALERTS].sort((a, b) => a.diff - b.diff), []);
   const todaysQueue = PATIENTS.slice(0, 4);
   const hasOverdue = refillSorted.some((a) => a.status === 'overdue');
+  const overdueCount = refillSorted.filter((a) => a.status === 'overdue').length;
+  const firstName = doc?.name.split(' ')[0] ?? '';
 
   return (
-    <div className="in" style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
-      <div
-        className="home-welcome-row"
-        style={{
-          display: 'flex',
-          alignItems: 'flex-end',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: 16,
-        }}
-      >
-        <div style={{ minWidth: 0, flex: '1 1 380px' }}>
+    <div className="in" style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+      {/* Greeting hero (filled mint, doctor avatar) */}
+      <div className="home-hero">
+        {doc && (
+          <div className="home-hero-avatar">
+            <Avatar initials={doc.initials} size={56} hue={170} />
+          </div>
+        )}
+        <div className="home-hero-greet">
           <div className="eyebrow">{fmtDateLong(TODAY)}</div>
-          <h1 className="h2" style={{ margin: '10px 0 0' }}>
-            {t.home.welcome},{' '}
-            <em style={{ fontStyle: 'italic', color: 'var(--teal-700)' }}>
-              {doc?.title} {doc?.name.split(' ')[0] ?? ''}
-            </em>
-            .
+          <h1 className="h2" style={{ margin: '8px 0 0' }}>
+            {t.home.welcome}, <em style={{ fontStyle: 'italic' }}>{doc?.title} {firstName}</em>.
           </h1>
           {doc && (
             <div className="tiny" style={{ marginTop: 8 }}>
@@ -79,63 +74,79 @@ export default function PhysicianHome() {
             </div>
           )}
         </div>
-        <div className="home-summary-cards" style={{ display: 'flex', gap: 10 }}>
-          <Card style={{ padding: '10px 16px', display: 'flex', alignItems: 'center', gap: 12, minWidth: 140 }}>
+      </div>
+
+      {/* Metric pills */}
+      <div className="home-metrics">
+        <div className="home-metric">
+          <span
+            className="home-metric-icon"
+            style={{ background: 'color-mix(in srgb, var(--teal-600) 15%, var(--surface))' }}
+          >
             <Icon name="calendar" size={18} color="var(--teal-700)" />
-            <div>
-              <div className="tiny" style={{ lineHeight: 1.1, whiteSpace: 'nowrap' }}>
-                {t.home.summary.konsultaQueue}
-              </div>
-              <div className="tabular" style={{ fontWeight: 700, fontSize: 20, marginTop: 4 }}>
-                {todaysQueue.length}
-              </div>
-            </div>
-          </Card>
-          <Card style={{ padding: '10px 16px', display: 'flex', alignItems: 'center', gap: 12, minWidth: 140 }}>
+          </span>
+          <div>
+            <div className="home-metric-num">{todaysQueue.length}</div>
+            <div className="tiny home-metric-label">{t.home.summary.konsultaQueue}</div>
+          </div>
+        </div>
+        <div className="home-metric">
+          <span
+            className="home-metric-icon"
+            style={{ background: 'color-mix(in srgb, var(--sun-700) 14%, var(--surface))' }}
+          >
             <Icon
               name="bell"
               size={18}
               color="var(--sun-700)"
               className={hasOverdue ? 'bell-pulse' : undefined}
             />
-            <div>
-              <div className="tiny" style={{ lineHeight: 1.1, whiteSpace: 'nowrap' }}>
-                {t.home.summary.refillsDue}
-              </div>
-              <div className="tabular" style={{ fontWeight: 700, fontSize: 20, marginTop: 4 }}>
-                {refillSorted.length}
-              </div>
+          </span>
+          <div>
+            <div className="home-metric-num">{refillSorted.length}</div>
+            <div className="tiny home-metric-label">{t.home.summary.refillsDue}</div>
+          </div>
+        </div>
+        <div className="home-metric">
+          <span
+            className="home-metric-icon"
+            style={{ background: 'color-mix(in srgb, var(--coral-600) 14%, var(--surface))' }}
+          >
+            <Icon name="clock" size={18} color="var(--coral-600)" />
+          </span>
+          <div>
+            <div
+              className="home-metric-num"
+              style={overdueCount > 0 ? { color: 'var(--coral-600)' } : undefined}
+            >
+              {overdueCount}
             </div>
-          </Card>
+            <div className="tiny home-metric-label">{t.status.labels.overdue}</div>
+          </div>
         </div>
       </div>
 
-      <Card
-        style={{
-          background: 'linear-gradient(180deg, var(--teal-50) 0%, var(--surface) 60%)',
-          borderColor: 'var(--teal-100)',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
-          <Icon name="pin" size={16} color="var(--teal-700)" />
-          <span className="eyebrow" style={{ color: 'var(--teal-800)' }}>
-            {t.home.searchEyebrow}
-          </span>
-        </div>
+      {/* Command search */}
+      <div className="home-search">
         <Input
           ref={searchRef}
           leadingIcon="search"
-          height={52}
+          height={54}
           autoFocus
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t.home.searchPlaceholder}
           aria-label={t.home.searchAriaLabel}
           aria-keyshortcuts="/"
-          style={{ fontSize: 16, background: 'var(--surface)' }}
+          style={{ fontSize: 16, background: 'var(--surface)', boxShadow: 'var(--sh-1)' }}
         />
+        {!query && (
+          <kbd className="home-kbd" aria-hidden="true">
+            /
+          </kbd>
+        )}
         {results && results.length === 0 && (
-          <div style={{ marginTop: 14 }}>
+          <div style={{ marginTop: 12 }}>
             <EmptyState
               inline
               icon="search"
@@ -146,25 +157,13 @@ export default function PhysicianHome() {
           </div>
         )}
         {results && results.length > 0 && (
-          <div
-            style={{
-              marginTop: 14,
-              background: 'var(--surface)',
-              borderRadius: 10,
-              border: '1px solid var(--line)',
-              overflow: 'hidden',
-              maxHeight: 280,
-              overflowY: 'auto',
-            }}
-          >
+          <div className="home-search-results">
             {results.map((p, i) => (
               <div
                 key={p.id}
                 className="stagger-row"
                 data-stagger={Math.min(i, 6)}
-                style={{
-                  borderTop: i > 0 ? '1px solid var(--line-soft)' : undefined,
-                }}
+                style={{ borderTop: i > 0 ? '1px solid var(--line-soft)' : undefined }}
               >
                 <PatientRow patient={p} />
               </div>
@@ -172,99 +171,90 @@ export default function PhysicianHome() {
           </div>
         )}
         {!results && (
-          <div className="tiny" style={{ marginTop: 12 }}>
+          <div className="tiny" style={{ margin: '10px 4px 0' }}>
             {t.home.searchHint}
           </div>
         )}
-      </Card>
-
-      <div className="stack-lg" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.3fr) minmax(0, 1fr)', gap: 20 }}>
-        <Card flush>
-          <div
-            style={{
-              padding: '18px 22px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              borderBottom: '1px solid var(--line-soft)',
-            }}
-          >
-            <div>
-              <h3 className="h3" style={{ fontSize: 16 }}>
-                {t.home.queueTitle}
-              </h3>
-              <div className="tiny" style={{ marginTop: 2 }}>
-                {t.home.queueSubtitle}
-              </div>
-            </div>
-            <Chip>{t.home.queueChip(todaysQueue.length)}</Chip>
-          </div>
-          <div style={{ padding: 12 }}>
-            {todaysQueue.map((p, i) => (
-              <PatientRow
-                key={p.id}
-                patient={p}
-                highlighted={i === 0}
-                subline={
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span style={{ color: 'var(--teal-700)', fontWeight: 500 }}>
-                      {p.conditions[0] || t.home.generalCheckup}
-                    </span>
-                    <span style={{ color: 'var(--ink-300)' }}>·</span>
-                    <Icon name="clock" size={11} />
-                    <span className="tabular">{VISIT_TIMES[i]}</span>
-                  </span>
-                }
-                right={<HeartButton defaultActive={i === 0 || i === 2} label={`Favorite ${p.firstName}`} />}
-                hideChevron
-                style={{ marginBottom: i < todaysQueue.length - 1 ? 4 : 0 }}
-              />
-            ))}
-          </div>
-        </Card>
-
-        <Card flush>
-          <div
-            style={{
-              padding: '18px 22px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              borderBottom: '1px solid var(--line-soft)',
-            }}
-          >
-            <div>
-              <h3 className="h3" style={{ fontSize: 16 }}>
-                {t.home.refillsTitle}
-              </h3>
-              <div className="tiny" style={{ marginTop: 2 }}>
-                {t.home.refillsSubtitle}
-              </div>
-            </div>
-            <Icon
-              name="bell"
-              size={16}
-              color="var(--sun-700)"
-              className={hasOverdue ? 'bell-pulse' : undefined}
-            />
-          </div>
-          <div style={{ padding: 8, maxHeight: 360, overflowY: 'auto' }}>
-            {refillSorted.slice(0, 6).map((a) => {
-              const p = PATIENTS.find((x) => x.id === a.patientId)!;
-              const m = findMed(a.medId)!;
-              return (
-                <RefillCard
-                  key={a.patientId + a.medId}
-                  alert={a}
-                  patient={p}
-                  medicine={m}
-                  dense
-                />
-              );
-            })}
-          </div>
-        </Card>
       </div>
+
+      {/* Today's consultations — agenda timeline */}
+      <section>
+        <div className="home-section-head">
+          <div>
+            <h3 className="h3">{t.home.queueTitle}</h3>
+            <div className="tiny" style={{ marginTop: 2 }}>
+              {t.home.queueSubtitle}
+            </div>
+          </div>
+          <Chip>{t.home.queueChip(todaysQueue.length)}</Chip>
+        </div>
+        <Card>
+          <ol className="agenda">
+            {todaysQueue.map((p, i) => (
+              <li className="agenda-item stagger-row" data-stagger={Math.min(i, 6)} key={p.id}>
+                <div className="agenda-time">{VISIT_TIMES[i]}</div>
+                <div className="agenda-rail">
+                  <span
+                    className={i === 0 ? 'agenda-dot is-next' : 'agenda-dot'}
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className="agenda-card">
+                  <PatientRow
+                    patient={p}
+                    highlighted={i === 0}
+                    subline={
+                      <span style={{ color: 'var(--teal-700)', fontWeight: 500 }}>
+                        {p.conditions[0] || t.home.generalCheckup}
+                      </span>
+                    }
+                    right={
+                      <HeartButton
+                        defaultActive={i === 0 || i === 2}
+                        label={`Favorite ${p.firstName}`}
+                      />
+                    }
+                    hideChevron
+                  />
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Card>
+      </section>
+
+      {/* Refills due — attention grid */}
+      <section>
+        <div className="home-section-head">
+          <div>
+            <h3 className="h3">{t.home.refillsTitle}</h3>
+            <div className="tiny" style={{ marginTop: 2 }}>
+              {t.home.refillsSubtitle}
+            </div>
+          </div>
+          <Icon
+            name="bell"
+            size={16}
+            color="var(--sun-700)"
+            className={hasOverdue ? 'bell-pulse' : undefined}
+          />
+        </div>
+        <div className="refill-grid">
+          {refillSorted.slice(0, 6).map((a) => {
+            const p = PATIENTS.find((x) => x.id === a.patientId)!;
+            const m = findMed(a.medId)!;
+            return (
+              <RefillCard
+                key={a.patientId + a.medId}
+                alert={a}
+                patient={p}
+                medicine={m}
+                className="refill-tile"
+              />
+            );
+          })}
+        </div>
+      </section>
     </div>
   );
 }

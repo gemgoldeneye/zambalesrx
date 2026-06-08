@@ -1,10 +1,10 @@
-// AppShell — top bar + role strip + main + footer.
+// AppShell — left sidebar console + content column + footer.
 // Routes mount under this shell; the shell never re-mounts on navigation.
+// The /login route renders without the sidebar (centered auth layout).
 
-import { Outlet } from 'react-router';
+import { Outlet, useLocation } from 'react-router';
 import { useEffect } from 'react';
-import { RoleStrip } from './RoleStrip';
-import { TopBar } from './TopBar';
+import { Sidebar } from './Sidebar';
 import { TweaksPanel } from '@/components/dev/TweaksPanel';
 import { useTweaks } from '@/lib/tweaks';
 import { useRouteFocus } from '@/lib/routeFocus';
@@ -32,22 +32,46 @@ export function AppShell() {
 
   useRouteFocus();
 
+  const { pathname } = useLocation();
+  const isLogin = pathname === '/login';
+
+  if (isLogin) {
+    return (
+      <div className="app app-auth">
+        <a href="#main" className="skip-link">
+          {t.nav.skipToContent}
+        </a>
+
+        <main id="main" className="auth-main">
+          <Outlet />
+        </main>
+
+        <footer className="foot">
+          <b>{t.app.name}</b> · {t.app.footerSuffix}
+        </footer>
+
+        {IS_DEV && <TweaksPanel />}
+      </div>
+    );
+  }
+
   return (
-    <div className="app">
+    <div className="app shell">
       <a href="#main" className="skip-link">
         {t.nav.skipToContent}
       </a>
 
-      <RoleStrip />
-      <TopBar />
+      <Sidebar />
 
-      <main id="main" className="main">
-        <Outlet />
-      </main>
+      <div className="shell-main">
+        <main id="main" className="main">
+          <Outlet />
+        </main>
 
-      <footer className="foot">
-        <b>{t.app.name}</b> · {t.app.footerSuffix}
-      </footer>
+        <footer className="foot">
+          <b>{t.app.name}</b> · {t.app.footerSuffix}
+        </footer>
+      </div>
 
       {IS_DEV && <TweaksPanel />}
     </div>

@@ -16,16 +16,16 @@ export const Default: Story = {
     header: (
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div className="brand-mark" style={{ width: 38, height: 38, fontSize: 22 }}>
-            Px
+          <div className="brand-mark" style={{ width: 38, height: 38 }}>
+            <img src="/zambales-seal.png" alt="" />
           </div>
           <div>
-            <div style={{ fontWeight: 700, fontSize: 15 }}>Pangasinan Rx</div>
-            <div className="tiny">DOH Region I · Konsulta Network</div>
+            <div style={{ fontWeight: 700, fontSize: 15 }}>Zambales Rx</div>
+            <div className="tiny">DOH Region III · Consultation Network</div>
           </div>
         </div>
         <div style={{ textAlign: 'right' }}>
-          <div className="eyebrow">Resibo No.</div>
+          <div className="eyebrow">Receipt No.</div>
           <div className="mono" style={{ fontWeight: 700, color: 'var(--teal-800)' }}>
             RX-184321
           </div>
@@ -46,7 +46,7 @@ export const Default: Story = {
           ℞
         </span>
         <p style={{ marginTop: 16, lineHeight: 1.6, color: 'var(--ink-700)' }}>
-          Resibo body lands in Phase 3 — numbered medications, sig lines, refill auto-flags.
+          Receipt body lands in Phase 3 — numbered medications, sig lines, refill auto-flags.
         </p>
       </div>
     ),
@@ -70,7 +70,7 @@ export const Default: Story = {
             M. Aquino
           </div>
           <div className="tiny" style={{ marginTop: 6 }}>
-            Dra. Maricel Aquino-Dela Cruz, MD ·{' '}
+            Dr. Maricel Aquino-Dela Cruz, MD ·{' '}
             <span className="mono">PRC 0098451</span>
           </div>
         </div>

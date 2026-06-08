@@ -21,8 +21,8 @@ export function ResiboHeader({ rx }: { rx: GeneratedRx }) {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div className="brand-mark" style={{ width: 38, height: 38, fontSize: 22 }}>
-            Px
+          <div className="brand-mark" style={{ width: 38, height: 38 }}>
+            <img src="/zambales-seal.png" alt="" />
           </div>
           <div>
             <div style={{ fontWeight: 700, fontSize: 15, letterSpacing: '-.005em' }}>

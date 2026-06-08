@@ -1,4 +1,4 @@
-// ReceiptCard — the Resibo chrome.
+// ReceiptCard — the prescription receipt chrome.
 // Perforated dashed top + bottom borders; header / body / footer slots.
 
 import type { ReactNode } from 'react';
@@ -12,7 +12,7 @@ export type ReceiptCardProps = {
 export function ReceiptCard({ header, children, footer }: ReceiptCardProps) {
   return (
     <article
-      aria-label="Prescription resibo"
+      aria-label="Prescription receipt"
       style={{
         background: 'var(--surface)',
         borderRadius: 14,

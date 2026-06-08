@@ -29,7 +29,7 @@ export const AllVariants: Story = {
       <Chip variant="danger">Out of stock</Chip>
       <Chip variant="muted">63 years · Female</Chip>
       <Chip dot>With dot</Chip>
-      <Chip icon="location">Capandanan, Lingayen</Chip>
+      <Chip icon="location">Santo Rosario, Iba</Chip>
       <Chip icon="bell" variant="warn">
         Refill due
       </Chip>

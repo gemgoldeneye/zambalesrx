@@ -13,12 +13,12 @@ type Story = StoryObj<typeof Card>;
 export const Default: Story = {
   render: () => (
     <Card style={{ maxWidth: 380 }}>
-      <div className="eyebrow">Pasyente</div>
+      <div className="eyebrow">Patient</div>
       <h3 className="h3" style={{ marginTop: 6 }}>
-        Aling Norma Bautista
+        Mrs. Norma Bautista
       </h3>
       <p className="muted" style={{ marginTop: 6, fontSize: 14 }}>
-        63 · F · Capandanan, Lingayen — hypertensive, refill due in 3 days.
+        63 · F · Santo Rosario, Iba — hypertensive, refill due in 3 days.
       </p>
     </Card>
   ),

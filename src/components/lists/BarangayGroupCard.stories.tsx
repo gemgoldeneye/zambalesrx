@@ -22,7 +22,7 @@ const rows = REFILL_ALERTS.slice(0, 3)
 
 export const Default: Story = {
   args: {
-    barangay: 'Capandanan, Lingayen',
+    barangay: 'Santo Rosario, Iba',
     count: rows.length,
     action: (
       <Button variant="soft" size="sm" icon="qr">

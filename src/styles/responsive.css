@@ -30,11 +30,12 @@
 
 /* ─────────── Specific component overrides ─────────── */
 
-/* PhysicianHome welcome row: greeting + cards reflow */
+/* PhysicianHome dashboard reflow */
 @media (max-width: 767.98px) {
-  .home-welcome-row { flex-direction: column !important; align-items: stretch !important; }
-  .home-summary-cards { width: 100%; }
-  .home-summary-cards > .card { flex: 1 1 0; min-width: 0; }
+  .home-hero { align-items: flex-start; }
+  .home-hero-kpis { gap: 20px; }
+  .agenda-item { grid-template-columns: 50px 14px minmax(0, 1fr); }
+  .agenda-time { font-size: 11px; }
 }
 
 /* PatientDetail header card: avatar + name + actions stack */
@@ -159,12 +160,7 @@
   .login-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
 }
 
-/* TopBar mobile: hide the quick-nav text labels, keep brand + sign out */
-@media (max-width: 767.98px) {
-  .bar-context .who-label-detail { display: none; }
-  .bar-context .who-label-stack { display: none; }
-  .bar-context .bar-quick-nav { display: none; }
-}
+/* Sidebar mobile collapse (sidebar → sticky top strip) lives in base.css. */
 
 /* Skip-to-content visible on focus already works; ensure tap target ≥44 */
 @media (hover: none) and (pointer: coarse) {

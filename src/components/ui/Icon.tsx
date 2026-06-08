@@ -1,4 +1,4 @@
-// Icon — 24 line icons hand-drawn for Pangasinan Rx.
+// Icon — 24 line icons hand-drawn for Zambales Rx.
 // Ported 1:1 from the prototype's `common.jsx` Icon component.
 // All icons use a 24×24 viewBox and 1.6-stroke for a unified line weight.
 

@@ -48,59 +48,37 @@ export default function Login() {
   };
 
   return (
-    <div
-      className="in login-grid"
-      style={{
-        display: 'grid',
-        gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.05fr)',
-        gap: 56,
-        paddingTop: 24,
-      }}
-    >
-      <div style={{ paddingRight: 12 }}>
-        <div className="eyebrow" style={{ color: 'var(--teal-700)' }}>
-          {t.login.eyebrow}
+    <div className="in login-grid">
+      {/* Filled mint brand panel */}
+      <div className="login-brandpanel">
+        <div className="login-brand-mark" aria-hidden="true">
+          <img src="/zambales-seal.png" alt="" />
         </div>
-        <h1 className="h1" style={{ margin: '16px 0 18px' }}>
+        <div className="eyebrow">{t.login.eyebrow}</div>
+        <h1 className="h1" style={{ margin: '14px 0 16px' }}>
           {t.login.headline1}
-          <em style={{ fontStyle: 'italic', color: 'var(--teal-700)' }}>
+          <em style={{ fontStyle: 'italic', color: 'var(--gold-100)' }}>
             {t.login.headlineAccent}
           </em>
           {t.login.headline2}
         </h1>
-        <p
-          style={{
-            fontSize: 17,
-            color: 'var(--ink-500)',
-            lineHeight: 1.55,
-            maxWidth: 520,
-            margin: 0,
-          }}
-        >
-          {t.login.subhead}
-        </p>
+        <p className="login-brand-sub">{t.login.subhead}</p>
 
-        <div style={{ marginTop: 32, display: 'flex', gap: 32, flexWrap: 'wrap' }}>
+        <div className="login-brand-stats">
           {[
             { k: '1.2M', l: t.login.stats.served },
             { k: '44', l: t.login.stats.rhus },
             { k: '286', l: t.login.stats.barangays },
           ].map((s) => (
             <div key={s.l}>
-              <div
-                className="serif"
-                style={{ fontSize: 36, lineHeight: 1, color: 'var(--teal-800)' }}
-              >
-                {s.k}
-              </div>
-              <div className="tiny" style={{ marginTop: 6 }}>
-                {s.l}
-              </div>
+              <div className="login-brand-stat-num">{s.k}</div>
+              <div className="tiny login-brand-stat-label">{s.l}</div>
             </div>
           ))}
         </div>
       </div>
 
+      {/* Role picker card */}
       <Card style={{ padding: 28, boxShadow: 'var(--sh-3)' }}>
         <div className="eyebrow">{t.login.cardEyebrow}</div>
         <h3 className="h3" style={{ marginTop: 8, marginBottom: 18 }}>
@@ -124,12 +102,12 @@ export default function Login() {
                 style={{
                   all: 'unset',
                   cursor: 'pointer',
-                  padding: '12px 14px',
+                  padding: '14px 14px',
                   border: `1px solid ${selected ? r.accent : 'var(--line)'}`,
                   background: selected
                     ? `color-mix(in srgb, ${r.accent} 8%, var(--surface))`
                     : 'var(--surface)',
-                  borderRadius: 12,
+                  borderRadius: 16,
                   display: 'flex',
                   alignItems: 'flex-start',
                   gap: 12,
@@ -138,9 +116,9 @@ export default function Login() {
               >
                 <div
                   style={{
-                    width: 32,
-                    height: 32,
-                    borderRadius: 9,
+                    width: 36,
+                    height: 36,
+                    borderRadius: '50%',
                     background: selected ? r.accent : 'var(--surface-2)',
                     color: selected ? '#fff' : r.accent,
                     display: 'grid',

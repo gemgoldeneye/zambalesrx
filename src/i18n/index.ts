@@ -19,9 +19,8 @@ export function useLang(): Lang {
   return useTweaks((s) => s.language);
 }
 
-// Date formatting helpers. The tl branch uses fil-PH, which Intl picks the
-// right month/weekday names from automatically (e.g. "Mayo", "Sabado").
-const localeFor = (lang: Lang): string => (lang === 'tl' ? 'fil-PH' : 'en-US');
+// All UI is English — always format dates in en-US regardless of lang.
+const localeFor = (_lang: Lang): string => 'en-US';
 
 export function fmtDate(
   date: string | Date,

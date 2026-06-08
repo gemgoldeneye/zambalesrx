@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { Card, Icon } from '@/components/ui';
 
 export type BarangayGroupCardProps = {
-  /** "Capandanan, Lingayen" */
+  /** "Santo Rosario, Iba" */
   barangay: string;
   /** Members count for the subline. */
   count: number;

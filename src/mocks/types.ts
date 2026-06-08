@@ -1,19 +1,10 @@
-// Pangasinan Rx — domain types.
-// Authored to mirror the validated prototype's PangasinanData shape.
+// Zambales Rx — domain types.
+// Authored to mirror the validated prototype's data shape.
 // These will graduate into shared API contracts (zod) in Phase 9.
 
 export type Sex = 'F' | 'M';
 
-export type Honorific =
-  | 'Dr.'
-  | 'Dra.'
-  | 'Mr.'
-  | 'Mrs.'
-  | 'Ms.'
-  | 'Aling'
-  | 'Lola'
-  | 'Mang'
-  | '—';
+export type Honorific = 'Dr.' | 'Mr.' | 'Mrs.' | 'Ms.' | 'Grandma' | '—';
 
 export type RefillStatus = 'overdue' | 'due' | 'soon' | 'ok';
 
@@ -34,7 +25,7 @@ export type Locality = {
 export type Doctor = {
   id: string;
   name: string;
-  title: 'Dr.' | 'Dra.';
+  title: 'Dr.';
   specialty: string;
   facility: string;
   license: string; // PRC license, e.g. 'PRC 0098451'

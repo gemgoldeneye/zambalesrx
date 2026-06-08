@@ -45,7 +45,7 @@ export const useTweaks = create<TweakState>()(
       reset: () => set(DEFAULTS),
     }),
     {
-      name: 'pangrx.tweaks',
+      name: 'zambalesrx.tweaks',
       storage: createJSONStorage(() => localStorage),
     },
   ),

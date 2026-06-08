@@ -15,9 +15,9 @@ export const Active: Story = { args: { defaultActive: true, label: 'Favorite pat
 export const Row: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 16, padding: 24, alignItems: 'center' }}>
-      <HeartButton defaultActive={false} label="Aling Norma" />
-      <HeartButton defaultActive label="Lola Felicidad" />
-      <HeartButton size={40} label="Mang Crispin" />
+      <HeartButton defaultActive={false} label="Mrs. Norma" />
+      <HeartButton defaultActive label="Grandma Felicidad" />
+      <HeartButton size={40} label="Mr. Crispin" />
     </div>
   ),
 };
